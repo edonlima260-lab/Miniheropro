@@ -261,7 +261,19 @@ function triggerSinglePostUpdateReload(targetVersion: string): void {
     nextUrl.pathname = '/';
     nextUrl.searchParams.delete('site');
     nextUrl.searchParams.set('_v', `${targetVersion}_${Date.now()}`);
-    window.location.replace(nextUrl.toString());
+    const targetHref = nextUrl.toString();
+    const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const t = window.setTimeout(() => ctrl?.abort(), 1800);
+    fetch(nextUrl.pathname + nextUrl.search, {
+      cache: 'reload',
+      credentials: 'same-origin',
+      signal: ctrl?.signal,
+    })
+      .catch(() => {})
+      .finally(() => {
+        window.clearTimeout(t);
+        window.location.replace(targetHref);
+      });
   } catch {
     window.location.replace('/');
   }
@@ -607,7 +619,7 @@ export async function applyPermittedAppUpdate(
     });
 
     const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
-    const timer = window.setTimeout(() => controller?.abort(), 4500);
+    const timer = window.setTimeout(() => controller?.abort(), 15000);
     try {
       const sep = file.path.includes('?') ? '&' : '?';
       const bustUrl = `${file.path}${sep}_upd=${encodeURIComponent(manifest?.buildId || String(Date.now()))}`;
@@ -696,7 +708,7 @@ export async function applyPermittedAppUpdate(
     files: snapshotFiles(),
   });
 
-  // Activate waiting service worker without forcing duplicate reload inside registerSW
+  // Activate waiting service worker, or unregister stale ones so the reload always fetches fresh files
   if (updateSwCallback && state.swUpdateReady) {
     try {
       await updateSwCallback(false);
@@ -712,7 +724,7 @@ export async function applyPermittedAppUpdate(
             r.waiting.postMessage({ type: 'SKIP_WAITING' });
             return Promise.resolve();
           }
-          return r.update().catch(() => {});
+          return r.unregister().catch(() => {});
         }),
       );
     } catch {

@@ -2050,12 +2050,19 @@ async function startServer(): Promise<void> {
     res.setHeader('Expires', '0');
   };
 
-  // Universal self-destroying Service Worker in BOTH production and development so iOS Safari,
-  // Instagram/WhatsApp WebViews, Android Chrome and installed PWAs NEVER stay stuck on stale caches.
+  // In production, serve the real built Workbox sw.js (with no-store so updates are detected immediately).
+  // In development (or if dist/sw.js is absent), serve a self-destroying SW so stale caches never stick.
   app.get('/sw.js', (_req, res) => {
     res.setHeader('Content-Type', 'application/javascript; charset=utf-8');
     setNoStoreHeaders(res);
-    res.send(`/* Mini Hero Pro ${liveAppVersion} (${liveBuildId}) universal cache-clearing SW */
+    if (IS_PROD) {
+      const builtSwPath = path.resolve(__dirname, 'dist', 'sw.js');
+      if (fs.existsSync(builtSwPath)) {
+        res.sendFile(builtSwPath, { etag: false, lastModified: false });
+        return;
+      }
+    }
+    res.send(`/* Mini Hero Pro ${liveAppVersion} (${liveBuildId}) dev cache-clearing SW */
 self.addEventListener('install', () => { self.skipWaiting(); });
 self.addEventListener('activate', (event) => {
   event.waitUntil((async () => {
@@ -2069,9 +2076,6 @@ self.addEventListener('activate', (event) => {
       const clients = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
       for (const c of clients) {
         try { c.postMessage({ type: 'MHP_SW_CLEARED', version: '${liveAppVersion}', buildId: '${liveBuildId}' }); } catch (_e) {}
-        if ('navigate' in c && c.url) {
-          try { await c.navigate(c.url); } catch (_e) {}
-        }
       }
     } catch (_e) {}
   })());
