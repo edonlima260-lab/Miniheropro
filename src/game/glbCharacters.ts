@@ -31,6 +31,11 @@ export const HERO_GLB_URLS = [
   '/models/heroes/agente_urbana.glb?v=human2026',
   '/models/heroes/comandante_blindado.glb?v=human2026',
   '/models/heroes/piloto_combate.glb?v=human2026',
+  '/models/heroes/mhp_soldado.glb?v=1',
+  '/models/heroes/mhp_astronauta.glb?v=1',
+  '/models/heroes/mhp_sapo.glb?v=1',
+  '/models/heroes/mhp_atleta.glb?v=1',
+  '/models/heroes/mhp_treinador.glb?v=1',
 ] as const;
 
 const loader = new GLTFLoader();
@@ -257,7 +262,9 @@ function enhanceCachedGlbMaterials(gltf: GLTF, url: string): void {
         /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || ''));
     // On mobile GPUs, skip heavy synchronous CPU 6-map baking (built-in GLBs already ship 512px PBR albedo + shared zero-cost normal maps) to prevent 300-500ms hero-load freezes and 5x VRAM spikes.
     const bakedMaps =
-      !isCustomMod && !isMobileGpu && oldSrcMap ? bakeUnityHdrpCharacterMaps(oldSrcMap, slotArchetype) : null;
+      !isCustomMod && !url.includes('/heroes/mhp_') && !isMobileGpu && oldSrcMap
+        ? bakeUnityHdrpCharacterMaps(oldSrcMap, slotArchetype)
+        : null;
 
     const fallbackNormal =
       slot === 'leather'

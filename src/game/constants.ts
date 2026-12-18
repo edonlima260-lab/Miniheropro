@@ -1214,6 +1214,61 @@ export const HEROES: Partial<CharacterLook>[] = [
     regen: 2.2,
     ab: 'Operador Mítico T-3 CODM · Visor Neon & Katana nas Costas · +68 colete · +18% vel',
   },
+  {
+    n: 'Soldado Falcão',
+    subtitle: 'Operador Tático 3D',
+    glbModel: '/models/heroes/mhp_soldado.glb?v=1',
+    accentHex: '#84cc16',
+    s: 0xc89574,
+    t: 0x4b5336,
+    p: 0x2c3322,
+    h: 0x181718,
+    ab: 'Herói 3D novo · visual exclusivo',
+  },
+  {
+    n: 'Astronauta Órbita',
+    subtitle: 'Explorador Espacial 3D',
+    glbModel: '/models/heroes/mhp_astronauta.glb?v=1',
+    accentHex: '#38bdf8',
+    s: 0xd8a280,
+    t: 0xe5e7eb,
+    p: 0xd1d5db,
+    h: 0x1f1916,
+    ab: 'Herói 3D novo · visual exclusivo',
+  },
+  {
+    n: 'Sapo Street',
+    subtitle: 'Streetwear 3D',
+    glbModel: '/models/heroes/mhp_sapo.glb?v=1',
+    accentHex: '#22c55e',
+    s: 0x6b9b37,
+    t: 0x9ca3af,
+    p: 0x6b7280,
+    h: 0x374151,
+    ab: 'Herói 3D novo · visual exclusivo',
+  },
+  {
+    n: 'Atleta Maya',
+    subtitle: 'Esportista 3D',
+    glbModel: '/models/heroes/mhp_atleta.glb?v=1',
+    accentHex: '#f43f5e',
+    s: 0xd49c7a,
+    t: 0xe11d48,
+    p: 0x2563eb,
+    h: 0x4a2a1a,
+    ab: 'Herói 3D novo · visual exclusivo',
+  },
+  {
+    n: 'Treinador Léo',
+    subtitle: 'Aventureiro 3D',
+    glbModel: '/models/heroes/mhp_treinador.glb?v=1',
+    accentHex: '#f59e0b',
+    s: 0xe6b493,
+    t: 0x1d4e6b,
+    p: 0x3b1f1f,
+    h: 0x3a2416,
+    ab: 'Herói 3D novo · visual exclusivo',
+  },
 ];
 
 export const WEAPON_SKINS: WeaponSkinDef[] = [
@@ -1729,6 +1784,11 @@ export const SHOP_CATALOG: Record<string, [number, 'g' | 'd']> = {
   hr32: [320, 'd'],
   hr33: [310, 'd'],
   hr34: [420, 'd'],
+  hr35: [320, 'd'],
+  hr36: [380, 'd'],
+  hr37: [300, 'd'],
+  hr38: [340, 'd'],
+  hr39: [300, 'd'],
   // Skins Míticas & Maestria CODM UE5 (Animadas)
   ws49: [340, 'd'],
   ws50: [360, 'd'],
@@ -3229,18 +3289,18 @@ export function saveFriends(friends: FriendItem[]): void {
   }
 }
 
-export const APP_VERSION = 'v9.2.0';
+export const APP_VERSION = 'v9.3.0';
 export const LATEST_GAME_UPDATE = {
   version: APP_VERSION,
-  kicker: 'OTIMIZAÇÃO PROFUNDA ANTI-TRAVAMENTO + CORREÇÃO GERAL DE BUGS',
-  title: 'Miniheropro v9.2.0 — Motor Leve, Sem Travamentos e Carregamento Instantâneo',
+  kicker: 'HERÓIS 3D CORRIGIDOS + 5 NOVOS HERÓIS EXCLUSIVOS',
+  title: 'Miniheropro v9.3.0 — Heróis 3D Restaurados + 5 Novos Heróis',
   summary:
-    'Otimização pesada em todo o motor 3D: eliminados os downloads de 21 MB de skins para bots na partida, materiais ultra-pesados convertidos para shaders rápidos, texturas e terreno até 4x mais leves no celular, correção de vazamentos de memória e lobby direto em máxima fluidez.',
+    'Corrigido o bug que impedia os heróis 3D de carregarem na Loja, no Lobby e nas partidas (substituindo pelo soldado genérico). Além disso, chegaram 5 novos heróis 3D completos: Soldado Falcão, Astronauta Órbita, Sapo Street, Atleta Maya e Treinador Léo.',
   highlights: [
-    'Fim dos travamentos ao iniciar partida: bots otimizados sem sobrecarregar RAM/GPU e sem baixar dezenas de modelos simultâneos',
-    'Shaders e materiais até 50% mais leves em casas, ruas, armas, avião, veículos e lobby mantendo o visual realista UE 5.9',
-    'Carregamento até 4x mais rápido no celular com texturas adaptativas, grama sob demanda e loop pausado sem gastar CPU nas telas iniciais',
-    'Vazamentos de memória corrigidos na Zona Danger e caixas de suprimentos + limpeza total de filtros lentos sobre o jogo',
+    'Correção crítica: todos os heróis 3D GLB voltaram a aparecer corretamente no palco da Loja, no Lobby e em jogo',
+    '5 novos heróis 3D: Soldado Falcão, Astronauta Órbita, Sapo Street, Atleta Maya e Treinador Léo com animações completas',
+    'Retratos oficiais atualizados na Loja e no Cofre + texturas originais preservadas sem travar o celular',
+    'Mantidas todas as otimizações leves da v9.2.0 para carregamento rápido e máxima fluidez',
   ],
 } as const;
 export const GAME_SLUG = 'mini-hero-pro';

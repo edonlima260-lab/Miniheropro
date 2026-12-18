@@ -3118,8 +3118,8 @@ export function buildCharacter(s: CharacterLook): CharacterGroup {
     g.scale.set(s.hulkScale, 1 + (s.hulkScale - 1) * 0.65, s.hulkScale);
   }
 
-  // Only replace the procedural BOPE/SWAT operator if the player explicitly imported a custom GLB model
-  if (s.glbModel?.startsWith('custom-glb://')) {
+  // Replace the procedural operator whenever a hero defines a 3D GLB model (built-in or custom imported mod)
+  if (s.glbModel) {
     const hideProcedural = [upperBody, ...g.legs];
     for (const part of hideProcedural) {
       if (part !== gun) part.visible = false;
@@ -3143,7 +3143,8 @@ export function buildCharacter(s: CharacterLook): CharacterGroup {
           if (g.glbDisposed) return;
           g.glbController = attachGlbHeroController(gltf, lod0Group, gun, hideProcedural, attachOptions);
         })
-        .catch(() => {
+        .catch((err) => {
+          console.warn('[MiniHeroPro] Falha ao carregar herói 3D GLB:', s.glbModel, err);
           for (const part of hideProcedural) {
             if (part !== gun) part.visible = true;
           }
