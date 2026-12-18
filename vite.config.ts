@@ -60,6 +60,15 @@ export default defineConfig(() => {
               handler: 'NetworkOnly',
             },
             {
+              urlPattern: /\/models\/heroes\/.*\.glb(\?.*)?$/i,
+              handler: 'CacheFirst',
+              options: {
+                cacheName: 'hero-glb-models-cache',
+                expiration: { maxEntries: 30, maxAgeSeconds: 60 * 60 * 24 * 30 },
+                cacheableResponse: { statuses: [0, 200] },
+              },
+            },
+            {
               urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
               handler: 'CacheFirst',
               options: {

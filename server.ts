@@ -228,7 +228,7 @@ let roomSeq = 1;
 let presenceBroadcastTimer: ReturnType<typeof setTimeout> | null = null;
 const SERVER_START_MS = Date.now();
 const SERVER_UPDATED_AT = new Date(SERVER_START_MS).toISOString();
-const APP_RELEASE_VERSION = 'v9.3.0';
+const APP_RELEASE_VERSION = 'v9.4.0';
 
 function parseBuildCodeFromVersion(ver: string, fallback = 5000): number {
   const m = ver.match(/(\d+)\.(\d+)\.(\d+)/);
@@ -1069,9 +1069,10 @@ async function startServer(): Promise<void> {
       files.push({ path: '/src/game/fortniteTextures.ts', fileName: 'fortniteTextures.ts', label: 'Texturas Adaptativas (4x Mais Leve)', sizeBytes: 27000, category: 'engine' });
       files.push({ path: '/src/game/terrainSplatting.ts', fileName: 'terrainSplatting.ts', label: 'Terreno Otimizado & Splatmap', sizeBytes: 31000, category: 'engine' });
       files.push({ path: '/src/game/world.ts', fileName: 'world.ts', label: 'Cenário 3D, Casas, Hangares & Árvores', sizeBytes: 388000, category: 'engine' });
+      files.push({ path: '/src/game/glbCharacters.ts', fileName: 'glbCharacters.ts', label: 'Carregador 3D GLB (39 Heróis)', sizeBytes: 198000, category: 'engine' });
       files.push({ path: '/src/game/models.ts', fileName: 'models.ts', label: 'Armas, Veículos & Personagens Otimizados', sizeBytes: 200000, category: 'engine' });
       files.push({ path: '/src/game/engine.ts', fileName: 'engine.ts', label: 'Motor 3D Anti-Travamento & Bots Leves', sizeBytes: 690000, category: 'engine' });
-      files.push({ path: '/src/game/constants.ts', fileName: 'constants.ts', label: 'Catálogo de Armas, Mapas & Versão', sizeBytes: 132000, category: 'engine' });
+      files.push({ path: '/src/game/constants.ts', fileName: 'constants.ts', label: 'Catálogo de Heróis, Armas, Mapas & Versão', sizeBytes: 133000, category: 'engine' });
     }
 
     // Read release title/summary/highlights dynamically from constants.ts

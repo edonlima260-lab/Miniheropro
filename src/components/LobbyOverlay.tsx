@@ -579,7 +579,7 @@ export const LobbyOverlay: React.FC<LobbyOverlayProps> = React.memo(({
         ? `Uma nova versão (${serverAppVersion}) foi publicada no servidor enquanto você jogava na ${APP_VERSION}. Clique em Atualizar Agora para aplicar todas as melhorias instantaneamente.`
         : LATEST_GAME_UPDATE.summary,
       highlights: LATEST_GAME_UPDATE.highlights,
-      ctaLabel: hasPendingServerUpdate ? `Atualizar p/ ${serverAppVersion}` : 'Ver 30 Avatares & Banners',
+      ctaLabel: hasPendingServerUpdate ? `Atualizar p/ ${serverAppVersion}` : 'Ver Heróis 3D na Loja',
       image: lobbyNewsUpdateImg,
       logoImg: undefined,
       imageAlt: 'Novidades da última atualização oficial com casas, morros, favelas, veículos de guerra e heróis 3D',
@@ -666,7 +666,7 @@ export const LobbyOverlay: React.FC<LobbyOverlayProps> = React.memo(({
         onForceUpdate();
         return;
       }
-      setShopSection('avatars');
+      setShopSection('heroes');
       setActiveTab('shop');
     } else if (id === 'pass') {
       setPassSubTab('elite');
@@ -4371,7 +4371,7 @@ export const LobbyOverlay: React.FC<LobbyOverlayProps> = React.memo(({
               <div className="flex items-center gap-2">
                 <Newspaper className="w-4 h-4 text-amber-400 shrink-0" />
                 <h2 className="font-display text-sm sm:text-base font-extrabold text-white tracking-wider uppercase">
-                  Central de Novidades · v{APP_VERSION}
+                  Central de Novidades · {APP_VERSION}
                 </h2>
               </div>
               <div className="flex items-center gap-1.5">

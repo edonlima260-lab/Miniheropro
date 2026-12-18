@@ -3289,18 +3289,18 @@ export function saveFriends(friends: FriendItem[]): void {
   }
 }
 
-export const APP_VERSION = 'v9.3.0';
+export const APP_VERSION = 'v9.4.0';
 export const LATEST_GAME_UPDATE = {
   version: APP_VERSION,
-  kicker: 'HERÓIS 3D CORRIGIDOS + 5 NOVOS HERÓIS EXCLUSIVOS',
-  title: 'Miniheropro v9.3.0 — Heróis 3D Restaurados + 5 Novos Heróis',
+  kicker: 'ATUALIZAÇÃO COMPLETA · HERÓIS 3D, CACHE RÁPIDO & OTIMIZAÇÃO',
+  title: 'Miniheropro v9.4.0 — Atualização Geral do Jogo',
   summary:
-    'Corrigido o bug que impedia os heróis 3D de carregarem na Loja, no Lobby e nas partidas (substituindo pelo soldado genérico). Além disso, chegaram 5 novos heróis 3D completos: Soldado Falcão, Astronauta Órbita, Sapo Street, Atleta Maya e Treinador Léo.',
+    'Todos os 39 heróis 3D foram restaurados e otimizados com cache local instantâneo, incluindo os 5 novos heróis (Soldado Falcão, Astronauta Órbita, Sapo Street, Atleta Maya e Treinador Léo), além de correções visuais e melhorias gerais de estabilidade.',
   highlights: [
-    'Correção crítica: todos os heróis 3D GLB voltaram a aparecer corretamente no palco da Loja, no Lobby e em jogo',
-    '5 novos heróis 3D: Soldado Falcão, Astronauta Órbita, Sapo Street, Atleta Maya e Treinador Léo com animações completas',
-    'Retratos oficiais atualizados na Loja e no Cofre + texturas originais preservadas sem travar o celular',
-    'Mantidas todas as otimizações leves da v9.2.0 para carregamento rápido e máxima fluidez',
+    'Todos os heróis 3D GLB carregando corretamente na Loja, no Lobby e nas partidas (sem cair no soldado genérico)',
+    '5 novos heróis 3D: Soldado Falcão, Astronauta Órbita, Sapo Street, Atleta Maya e Treinador Léo com retratos oficiais',
+    'Cache inteligente dos modelos 3D (.glb) para troca rápida de heróis sem baixar novamente nem travar o celular',
+    'Correções na Central de Novidades e sincronização completa de versão entre servidor, aplicativo e PWA',
   ],
 } as const;
 export const GAME_SLUG = 'mini-hero-pro';

@@ -81,7 +81,7 @@ export const PROFILE_AVATARS: ProfileAvatarOption[] = [
   { id: 33, name: 'Sentinela Sci-Fi', title: 'Exoesqueleto Titânio Neon', accent: '#22d3ee', image: sentinelaRealImg, fx: 'prism', rarity: 'Mítico' },
 ];
 
-// Explicit mapping for all 29 heroes (HEROES[0..28]) to photorealistic UE5 portraits
+// Explicit mapping for all 39 heroes (HEROES[0..38]) to photorealistic portraits
 const HERO_PORTRAIT_MAP: Record<number, string> = {
   0: cyberReconImg,        // Coelha Cyber
   1: titanMechImg,         // Titã Mech
