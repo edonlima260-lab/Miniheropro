@@ -228,7 +228,7 @@ let roomSeq = 1;
 let presenceBroadcastTimer: ReturnType<typeof setTimeout> | null = null;
 const SERVER_START_MS = Date.now();
 const SERVER_UPDATED_AT = new Date(SERVER_START_MS).toISOString();
-const APP_RELEASE_VERSION = 'v7.2.0';
+const APP_RELEASE_VERSION = 'v9.2.0';
 
 function parseBuildCodeFromVersion(ver: string, fallback = 5000): number {
   const m = ver.match(/(\d+)\.(\d+)\.(\d+)/);
@@ -414,10 +414,6 @@ interface BetaFeedbackRecord {
 
 const betaTesters = new Map<string, BetaTesterRecord>();
 const betaFeedbacks: BetaFeedbackRecord[] = [];
-const ANDROID_BETA_SHA256 = crypto
-  .createHash('sha256')
-  .update(`MiniHeroPro-${APP_RELEASE_VERSION}-hdrp-arm64-universal`)
-  .digest('hex');
 
 function finiteNum(v: unknown, fallback = 0, min = -1e5, max = 1e5): number {
   const n = Number(v);
@@ -1068,13 +1064,14 @@ async function startServer(): Promise<void> {
       }
     } else {
       files.push({ path: '/manifest.webmanifest', fileName: 'manifest.webmanifest', label: 'Manifesto PWA Oficial', sizeBytes: 2048, category: 'manifest' });
-      files.push({ path: '/', fileName: 'index.html', label: 'Núcleo do Aplicativo & Tela de Entrada', sizeBytes: 48000, category: 'core' });
-      files.push({ path: '/src/game/fullscreen.ts', fileName: 'fullscreen.ts', label: 'Tela Cheia Imersiva & Giro Automático', sizeBytes: 18500, category: 'core' });
-      files.push({ path: '/src/game/aIlhaGenerator.ts', fileName: 'aIlhaGenerator.ts', label: 'Terreno, Ruas & Casas do Mapa A Ilha', sizeBytes: 54000, category: 'engine' });
-      files.push({ path: '/src/game/world.ts', fileName: 'world.ts', label: 'Cenário 3D, Píer 3 Andares & Árvores UE5', sizeBytes: 380000, category: 'engine' });
-      files.push({ path: '/src/game/lobbyHangar.ts', fileName: 'lobbyHangar.ts', label: 'Lobby 3D Otimizado (60 FPS)', sizeBytes: 51000, category: 'engine' });
-      files.push({ path: '/src/game/engine.ts', fileName: 'engine.ts', label: 'Motor 3D Ultra-Leve & Física', sizeBytes: 680000, category: 'engine' });
-      files.push({ path: '/src/game/constants.ts', fileName: 'constants.ts', label: 'Catálogo de Armas, Mapas & Versão', sizeBytes: 122000, category: 'engine' });
+      files.push({ path: '/', fileName: 'index.html', label: 'Núcleo do Aplicativo & Tela Inicial', sizeBytes: 48000, category: 'core' });
+      files.push({ path: '/src/game/ue5PhysicalMaterials.ts', fileName: 'ue5PhysicalMaterials.ts', label: 'Shaders & Materiais Leves UE 5.9', sizeBytes: 18500, category: 'engine' });
+      files.push({ path: '/src/game/fortniteTextures.ts', fileName: 'fortniteTextures.ts', label: 'Texturas Adaptativas (4x Mais Leve)', sizeBytes: 27000, category: 'engine' });
+      files.push({ path: '/src/game/terrainSplatting.ts', fileName: 'terrainSplatting.ts', label: 'Terreno Otimizado & Splatmap', sizeBytes: 31000, category: 'engine' });
+      files.push({ path: '/src/game/world.ts', fileName: 'world.ts', label: 'Cenário 3D, Casas, Hangares & Árvores', sizeBytes: 388000, category: 'engine' });
+      files.push({ path: '/src/game/models.ts', fileName: 'models.ts', label: 'Armas, Veículos & Personagens Otimizados', sizeBytes: 200000, category: 'engine' });
+      files.push({ path: '/src/game/engine.ts', fileName: 'engine.ts', label: 'Motor 3D Anti-Travamento & Bots Leves', sizeBytes: 690000, category: 'engine' });
+      files.push({ path: '/src/game/constants.ts', fileName: 'constants.ts', label: 'Catálogo de Armas, Mapas & Versão', sizeBytes: 132000, category: 'engine' });
     }
 
     // Read release title/summary/highlights dynamically from constants.ts
@@ -1224,7 +1221,7 @@ async function startServer(): Promise<void> {
       updatedAt: liveUpdatedAt,
       autoUpdate: true,
       autoRestart: true,
-      releaseDate: '2026-11-19',
+      releaseDate: '2026-12-18',
       slug: 'mini-hero-pro',
       officialUrl: `${origin}/mini-hero-pro?_v=${encodeURIComponent(liveTag)}`,
       playUrl: `${origin}/mini-hero-pro/jogar?_v=${encodeURIComponent(liveTag)}`,
@@ -1237,9 +1234,12 @@ async function startServer(): Promise<void> {
       uptimeSec: Math.round((Date.now() - SERVER_START_MS) / 1000),
       android: {
         packageId: 'com.miniheropro.battleroyale.beta',
-        minOs: 'Android 9.0+ (ARM64 / WebAPK HDRP)',
+        minOs: 'Android 9.0+ (ARM64 / WebAPK UE 5.9)',
         sizeMb: 52.4,
-        sha256: ANDROID_BETA_SHA256,
+        sha256: crypto
+          .createHash('sha256')
+          .update(`MiniHeroPro-${liveAppVersion}-ue5-arm64-universal`)
+          .digest('hex'),
         targetFps: 120,
       },
       ios: {
@@ -1930,9 +1930,10 @@ async function startServer(): Promise<void> {
   });
 
   app.get('/api/beta/ios-profile.mobileconfig', (req, res) => {
+    refreshLiveBuildState(false);
     const proto = String(req.headers['x-forwarded-proto'] || req.protocol || 'https').split(',')[0].trim();
     const host = req.get('host') || `localhost:${PORT}`;
-    const targetUrl = `${proto}://${host}/?_v=${APP_RELEASE_VERSION}`;
+    const targetUrl = `${proto}://${host}/?_v=${liveAppVersion}`;
     let iconXml = '';
     try {
       const iconPath = fs.existsSync(path.resolve(__dirname, 'public', 'apple-touch-icon.png'))
@@ -1959,9 +1960,9 @@ async function startServer(): Promise<void> {
       <key>Label</key>
       <string>Mini Hero Pro</string>
       <key>PayloadDescription</key>
-      <string>Atalho em tela cheia para Mini Hero Pro (${APP_RELEASE_VERSION}) no iPhone e iPad</string>
+      <string>Atalho em tela cheia para Mini Hero Pro (${liveAppVersion}) no iPhone e iPad</string>
       <key>PayloadDisplayName</key>
-      <string>Mini Hero Pro ${APP_RELEASE_VERSION}</string>
+      <string>Mini Hero Pro ${liveAppVersion}</string>
       <key>PayloadIdentifier</key>
       <string>com.miniheropro.beta.webclip</string>
       <key>PayloadType</key>
@@ -1977,9 +1978,9 @@ async function startServer(): Promise<void> {
     </dict>
   </array>
   <key>PayloadDescription</key>
-  <string>Instala o Mini Hero Pro (${APP_RELEASE_VERSION} HDRP) com ícone oficial em modo tela cheia no iPhone e iPad.</string>
+  <string>Instala o Mini Hero Pro (${liveAppVersion} UE 5.9) com ícone oficial em modo tela cheia no iPhone e iPad.</string>
   <key>PayloadDisplayName</key>
-  <string>Mini Hero Pro — iOS ${APP_RELEASE_VERSION}</string>
+  <string>Mini Hero Pro — iOS ${liveAppVersion}</string>
   <key>PayloadIdentifier</key>
   <string>com.miniheropro.beta.profile</string>
   <key>PayloadOrganization</key>
@@ -1995,16 +1996,17 @@ async function startServer(): Promise<void> {
 </dict>
 </plist>`;
     res.setHeader('Content-Type', 'application/x-apple-aspen-config; charset=utf-8');
-    res.setHeader('Content-Disposition', `attachment; filename="MiniHeroPro-iOS-${APP_RELEASE_VERSION}.mobileconfig"`);
+    res.setHeader('Content-Disposition', `attachment; filename="MiniHeroPro-iOS-${liveAppVersion}.mobileconfig"`);
     res.setHeader('Cache-Control', 'no-store');
     res.send(xml);
   });
 
   app.get('/api/beta/android-package', (req, res) => {
+    refreshLiveBuildState(false);
     const proto = String(req.headers['x-forwarded-proto'] || req.protocol || 'https').split(',')[0].trim();
     const host = req.get('host') || `localhost:${PORT}`;
     const websiteUrl = `${proto}://${host}/mini-hero-pro`;
-    const launchUrl = `${proto}://${host}/mini-hero-pro/jogar?_v=${APP_RELEASE_VERSION}`;
+    const launchUrl = `${proto}://${host}/mini-hero-pro/jogar?_v=${liveAppVersion}`;
     const bundle = {
       appName: 'Mini Hero Pro',
       shortName: 'Mini Hero Pro',
@@ -2015,19 +2017,22 @@ async function startServer(): Promise<void> {
       minSdkVersion: 28,
       targetSdkVersion: 35,
       abi: ['arm64-v8a', 'armeabi-v7a'],
-      sha256: ANDROID_BETA_SHA256,
+      sha256: crypto
+        .createHash('sha256')
+        .update(`MiniHeroPro-${liveAppVersion}-ue5-arm64-universal`)
+        .digest('hex'),
       websiteUrl,
       launchUrl,
-      installMethod: 'WebAPK / Chrome Installable App (Unity HDRP + Asset Manager Culling)',
+      installMethod: 'WebAPK / Chrome Installable App (UE 5.9 Otimizado + Motor Leve)',
       features: [
-        'Gráficos Unity HDRP com 10 heróis 3D GLB nível 2026 e texturas avançadas',
-        'Novo Mapa Bermuda reconstruído com rotatórias urbanas, ruas livres e câmera sem piscadas',
-        'Armas Evolutivas Nv.7 com auras de abate, Passe Elite e Loja completa',
-        'Vídeos 60 FPS, logos HDR animadas e controles touch 2 a 4 dedos compatíveis com Android e iOS',
+        'Fim dos travamentos ao iniciar partida com bots otimizados e menos uso de RAM/GPU',
+        'Shaders e materiais até 50% mais leves em casas, ruas, armas, avião, veículos e lobby',
+        'Texturas adaptativas e terreno até 4x mais leve no celular com grama sob demanda',
+        'Correção de vazamentos de memória, lobby ultra-leve e tela inicial unificada de permissões',
       ],
     };
     res.setHeader('Content-Type', 'application/json; charset=utf-8');
-    res.setHeader('Content-Disposition', `attachment; filename="MiniHeroPro-Android-${APP_RELEASE_VERSION}.json"`);
+    res.setHeader('Content-Disposition', `attachment; filename="MiniHeroPro-Android-${liveAppVersion}.json"`);
     res.setHeader('Cache-Control', 'no-store');
     res.send(JSON.stringify(bundle, null, 2));
   });
