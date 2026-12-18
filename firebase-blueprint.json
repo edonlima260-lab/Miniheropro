@@ -1,0 +1,436 @@
+{
+  "entities": {
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Private authenticated player account metadata (isolated PII; strictly owner-only).",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the account owner.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Verified Google account email address.",
+          "minLength": 3,
+          "maxLength": 254
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Display name from Google profile.",
+          "maxLength": 80
+        },
+        "photoURL": {
+          "type": "string",
+          "format": "uri",
+          "description": "Profile avatar URL from Google Auth.",
+          "maxLength": 512
+        },
+        "playerId": {
+          "type": "string",
+          "description": "In-game Mini Hero Pro tactical ID.",
+          "minLength": 8,
+          "maxLength": 16,
+          "pattern": "^MHP-[A-Z0-9]{4,8}$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the account was first created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the last account update."
+        }
+      },
+      "required": ["uid", "email", "displayName", "photoURL", "playerId", "createdAt", "updatedAt"]
+    },
+    "CloudSave": {
+      "title": "CloudSave",
+      "description": "Persistent player cloud save containing loadout, HUD presets, inventory, diamonds, skins, emotes, partnership pass, and friends.",
+      "type": "object",
+      "properties": {
+        "ownerUid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the save owner.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "playerId": {
+          "type": "string",
+          "description": "In-game player ID.",
+          "minLength": 8,
+          "maxLength": 16,
+          "pattern": "^MHP-[A-Z0-9]{4,8}$"
+        },
+        "nick": {
+          "type": "string",
+          "description": "Player combat nickname.",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "schemaVersion": {
+          "type": "integer",
+          "description": "Schema version of the cloud save document."
+        },
+        "loadout": {
+          "type": "object",
+          "description": "Native map storing LoadoutConfig including hero, weapon skins, HUD layout, saved HUD slots, sensitivity, keybinds, and equipped emotes."
+        },
+        "inventory": {
+          "type": "object",
+          "description": "Native map storing PlayerInventory including coins, diamonds, owned items, XP, elite pass, ranked points, missions, and career stats."
+        },
+        "partnershipPass": {
+          "type": "object",
+          "description": "Native map storing PartnershipPassState progress."
+        },
+        "friends": {
+          "type": "array",
+          "description": "Bounded list (max 50) of saved friend entries."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the cloud save was initialized."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the cloud save was last synchronized."
+        }
+      },
+      "required": [
+        "ownerUid",
+        "playerId",
+        "nick",
+        "schemaVersion",
+        "loadout",
+        "inventory",
+        "partnershipPass",
+        "friends",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MatchRecord": {
+      "title": "MatchRecord",
+      "description": "Immutable completed match history record stored under a player's account.",
+      "type": "object",
+      "properties": {
+        "ownerUid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the player.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "mapId": {
+          "type": "string",
+          "description": "Map identifier.",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["br", "clash1v1", "clash2v2", "clash4v4"],
+          "description": "Match format."
+        },
+        "matchMode": {
+          "type": "string",
+          "enum": ["classic", "ranked"],
+          "description": "Match queue type."
+        },
+        "placement": {
+          "type": "integer",
+          "description": "Final placement in the match."
+        },
+        "totalPlayers": {
+          "type": "integer",
+          "description": "Total players in the match."
+        },
+        "kills": {
+          "type": "integer",
+          "description": "Eliminations scored."
+        },
+        "headshots": {
+          "type": "integer",
+          "description": "Headshots scored."
+        },
+        "damageDealt": {
+          "type": "integer",
+          "description": "Total damage dealt."
+        },
+        "survivalSeconds": {
+          "type": "integer",
+          "description": "Survival duration in seconds."
+        },
+        "victory": {
+          "type": "boolean",
+          "description": "Whether the player won (Booyah)."
+        },
+        "rankedDelta": {
+          "type": "integer",
+          "description": "Ranked points delta earned or lost."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the match record was created."
+        }
+      },
+      "required": [
+        "ownerUid",
+        "mapId",
+        "mode",
+        "matchMode",
+        "placement",
+        "totalPlayers",
+        "kills",
+        "headshots",
+        "damageDealt",
+        "survivalSeconds",
+        "victory",
+        "rankedDelta",
+        "createdAt"
+      ]
+    },
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Public non-PII tactical ranking summary for a player (contains no email or private info).",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the player.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "playerId": {
+          "type": "string",
+          "description": "In-game player ID.",
+          "minLength": 8,
+          "maxLength": 16,
+          "pattern": "^MHP-[A-Z0-9]{4,8}$"
+        },
+        "nick": {
+          "type": "string",
+          "description": "Public in-game nickname.",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "level": {
+          "type": "integer",
+          "description": "Current Battle Pass / Account level."
+        },
+        "rankedPoints": {
+          "type": "integer",
+          "description": "Current ranked rating points."
+        },
+        "kills": {
+          "type": "integer",
+          "description": "Career eliminations."
+        },
+        "wins": {
+          "type": "integer",
+          "description": "Career Booyah victories."
+        },
+        "heroIndex": {
+          "type": "integer",
+          "description": "Equipped hero index."
+        },
+        "bannerIndex": {
+          "type": "integer",
+          "description": "Equipped banner index."
+        },
+        "isPublic": {
+          "type": "boolean",
+          "description": "Marks document as public non-PII leaderboard entry."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when leaderboard entry was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the last rank sync."
+        }
+      },
+      "required": [
+        "uid",
+        "playerId",
+        "nick",
+        "level",
+        "rankedPoints",
+        "kills",
+        "wins",
+        "heroIndex",
+        "bannerIndex",
+        "isPublic",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Public non-PII regional lobby chat message filtered for forbidden words.",
+      "type": "object",
+      "properties": {
+        "senderUid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the message author.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "playerId": {
+          "type": "string",
+          "description": "Author tactical player ID.",
+          "minLength": 8,
+          "maxLength": 16,
+          "pattern": "^MHP-[A-Z0-9]{4,8}$"
+        },
+        "senderNick": {
+          "type": "string",
+          "description": "Public in-game nickname of the sender.",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "senderLevel": {
+          "type": "integer",
+          "description": "Current player level."
+        },
+        "senderRankPoints": {
+          "type": "integer",
+          "description": "Current ranked points for rank badge display."
+        },
+        "senderVerified": {
+          "type": "boolean",
+          "description": "Whether sender displays verified badge."
+        },
+        "senderElitePass": {
+          "type": "boolean",
+          "description": "Whether sender owns Elite Pass."
+        },
+        "channel": {
+          "type": "string",
+          "enum": ["BR", "LATAM", "NA", "EU", "GLOBAL"],
+          "description": "Regional lobby chat channel."
+        },
+        "text": {
+          "type": "string",
+          "description": "Moderated chat message text.",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "isPublic": {
+          "type": "boolean",
+          "description": "Marks document as public non-PII chat message."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when message was posted."
+        }
+      },
+      "required": [
+        "senderUid",
+        "playerId",
+        "senderNick",
+        "senderLevel",
+        "senderRankPoints",
+        "senderVerified",
+        "senderElitePass",
+        "channel",
+        "text",
+        "isPublic",
+        "createdAt"
+      ]
+    },
+    "Clan": {
+      "title": "Clan",
+      "description": "Public competitive clan/guild document storing tag, motto, roster UIDs, and points.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 32 },
+        "tag": { "type": "string", "minLength": 2, "maxLength": 5, "pattern": "^[A-Z0-9]{2,5}$" },
+        "motto": { "type": "string", "maxLength": 120 },
+        "leaderUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "leaderNick": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "memberUids": { "type": "array", "description": "Bounded list (1..30) of member Auth UIDs." },
+        "memberCount": { "type": "integer" },
+        "totalPoints": { "type": "integer" },
+        "isPublic": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "name",
+        "tag",
+        "motto",
+        "leaderUid",
+        "leaderNick",
+        "memberUids",
+        "memberCount",
+        "totalPoints",
+        "isPublic",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ClanMessage": {
+      "title": "ClanMessage",
+      "description": "Private guild chat message accessible only to clan members.",
+      "type": "object",
+      "properties": {
+        "clanId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderNick": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "text": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["clanId", "senderUid", "senderNick", "text", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "Owner-only private user account document isolating Google email and profile PII."
+    },
+    "/users/{userId}/cloudSave/{slotId}": {
+      "schema": { "$ref": "#/entities/CloudSave" },
+      "description": "Owner-only persistent game save storing loadout, HUD presets, inventory, skins, emotes, and friends."
+    },
+    "/users/{userId}/matches/{matchId}": {
+      "schema": { "$ref": "#/entities/MatchRecord" },
+      "description": "Owner-only immutable history of completed matches."
+    },
+    "/leaderboard/{userId}": {
+      "schema": { "$ref": "#/entities/LeaderboardEntry" },
+      "description": "Public non-PII ranked player summary for global ranking visibility."
+    },
+    "/chatChannels/{channelId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Regional lobby chat messages scoped by region channel (BR, LATAM, NA, EU, GLOBAL)."
+    },
+    "/clans/{clanId}": {
+      "schema": { "$ref": "#/entities/Clan" },
+      "description": "Public guild/clan directory and roster."
+    },
+    "/clans/{clanId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ClanMessage" },
+      "description": "Member-only guild chat subcollection gated by parent clan membership."
+    }
+  }
+}

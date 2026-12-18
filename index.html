@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <title>Mini Hero Pro</title>
+    <meta
+      name="description"
+      content="Battle Royale 3D tático com heróis, veículos, tirolesas, paredes de gelo, drops aéreos e modo primeira ou terceira pessoa."
+    />
+    <meta property="og:title" content="Mini Hero Pro" />
+    <meta
+      property="og:description"
+      content="Battle Royale 3D tático com heróis, veículos, tirolesas, paredes de gelo, drops aéreos e modo primeira ou terceira pessoa."
+    />
+    <meta name="theme-color" content="#080d14" />
+    <meta name="application-name" content="Mini Hero Pro" />
+    <meta name="apple-mobile-web-app-title" content="Mini Hero Pro" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="screen-orientation" content="landscape" />
+    <meta name="x5-orientation" content="landscape" />
+    <meta name="full-screen" content="yes" />
+    <meta name="x5-fullscreen" content="true" />
+    <meta name="browsermode" content="application" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta property="og:image" content="/pwa-512x512.png" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/pwa-192x192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/pwa-512x512.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="preload" as="image" href="/assets/aistudio/Carregando_o_Natal_em_Mini_Hero_Pro_bf431050.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-[#090e1a] text-slate-100 antialiased selection:bg-amber-400/30 selection:text-amber-100">
+    <script>
+      (function () {
+        try {
+          var isTouch =
+            (window.matchMedia && (window.matchMedia('(pointer:coarse)').matches || window.matchMedia('(any-pointer:coarse)').matches)) ||
+            (navigator && navigator.maxTouchPoints > 0) ||
+            /Android|iPhone|iPad|iPod|Mobile|SamsungBrowser|HarmonyOS/i.test(navigator.userAgent || '');
+          var pw = Math.round((window.visualViewport && window.visualViewport.width) || window.innerWidth || 0);
+          var ph = Math.round((window.visualViewport && window.visualViewport.height) || window.innerHeight || 0);
+          var wantsSite = /[?&]site=1(&|$)/.test(window.location.search) || window.location.pathname.indexOf('/site') === 0;
+          if (!wantsSite && isTouch) {
+            if (ph > pw && pw < 1024) {
+              var h = document.documentElement;
+              h.dataset.landscapeRotated = '1';
+              h.style.setProperty('--mhp-stage-w', ph + 'px');
+              h.style.setProperty('--mhp-stage-h', pw + 'px');
+            }
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
