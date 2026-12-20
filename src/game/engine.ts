@@ -29,7 +29,7 @@ import { LobbyHangarStage } from './lobbyHangar';
 import { SpawnIslandHandle, buildSpawnIsland } from './spawnIsland';
 import { isIosDevice } from '../utils/mobileMedia';
 import { clientToStagePoint, getLogicalViewportSize } from './fullscreen';
-const CHRISTMAS_LOBBY_BG_URL = '/assets/aistudio/Lobby_Natalina_do_MiniHeroPro_ab042254.png';
+const CHRISTMAS_LOBBY_BG_URL = '/assets/aistudio/Lobby_Natalina_do_MiniHeroPro_ab042254.jpg';
 import {
   AMMO_CALIBERS,
   AMMO_TYPES,

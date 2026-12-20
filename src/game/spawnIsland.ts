@@ -37,7 +37,7 @@ export interface SpawnIslandOptions {
   totalSeconds: number;
 }
 
-const EDON_PANEL_LOGO_URL = '/assets/aistudio/Jogo_em_Desenvolvimento__EDON_Festivo_300d98aa.png';
+const EDON_PANEL_LOGO_URL = '/assets/aistudio/Jogo_em_Desenvolvimento__EDON_Festivo_300d98aa.jpg';
 
 let cachedEdonLogoImg: HTMLImageElement | null = null;
 let cachedEdonLogoLoaded = false;

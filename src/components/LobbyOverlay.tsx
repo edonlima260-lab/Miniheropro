@@ -279,8 +279,8 @@ const HANGAR_MODES: { format: GameFormat; label: string; shortMeta: string }[] =
 
 const REALISTIC_WEAPON_SKIN_INDICES = [8, 9, 10, 11, 12, 32, 33, 34, 35, 36, 37, 38, 39];
 
-const LOBBY_CHRISTMAS_ART_URL = '/assets/aistudio/Lobby_Natalina_do_MiniHeroPro_ab042254.png';
-const EDON_DEV_BANNER_URL = '/assets/aistudio/Jogo_em_Desenvolvimento__EDON_Festivo_300d98aa.png';
+const LOBBY_CHRISTMAS_ART_URL = '/assets/aistudio/Lobby_Natalina_do_MiniHeroPro_ab042254.jpg';
+const EDON_DEV_BANNER_URL = '/assets/aistudio/Jogo_em_Desenvolvimento__EDON_Festivo_300d98aa.jpg';
 
 const AMBIENT_SNOWFLAKES = [
   { left: '6%', size: 5, dur: '9.5s', delay: '0s', drift: '28px' },

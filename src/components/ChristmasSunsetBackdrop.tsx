@@ -3,7 +3,7 @@ import { getViewportSize, subscribeViewportResize } from '../utils/mobileMedia';
 import { CodmLoadingEmblem } from './CodmLoadingEmblem';
 
 export const NEW_LOADING_SCREEN_IMAGE =
-  '/assets/aistudio/Carregando_o_Natal_em_Mini_Hero_Pro_bf431050.png';
+  '/assets/aistudio/Carregando_o_Natal_em_Mini_Hero_Pro_bf431050.jpg';
 
 const LIGHT_BULB_COLORS = ['#ff2e4c', '#ffd13b', '#22e584', '#38bdf8', '#f43f8e', '#fb923c'];
 
